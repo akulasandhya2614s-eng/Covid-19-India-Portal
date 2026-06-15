@@ -1,297 +1,276 @@
-# Covid-19 India Portal
 
-Given two files `app.js` and a database file `covid19IndiaPortal.db` consisting of three tables `state`, `district` and `user`.
+# 🦠 COVID-19 India Portal API
 
-Write APIs to perform operations on the tables `state`, `district` only after authentication of the user.
+A secure REST API built using Node.js, Express.js, SQLite, JWT Authentication, and bcrypt to manage COVID-19 statistics across Indian states and districts.
 
-The columns of the tables are given below,
+This project provides authentication, state-wise COVID statistics, district management, and aggregated reporting through RESTful endpoints.
 
-**State Table**
+---
 
-| Columns    | Type    |
-| ---------- | ------- |
-| state_id   | INTEGER |
-| state_name | TEXT    |
-| population | INTEGER |
+## 🚀 Features
 
-**District Table**
+- 🔐 User Authentication using JWT
+- 🔑 Secure password verification using bcrypt
+- 📍 Retrieve all Indian states data
+- 📊 Get state-wise COVID statistics
+- 🏙️ Add new districts
+- ✏️ Update district details
+- 🗑️ Delete districts
+- 📈 View aggregated COVID statistics
+- 🗄️ SQLite database integration
+- ⚡ RESTful API architecture
 
-| Columns       | Type    |
-| ------------- | ------- |
-| district_id   | INTEGER |
-| district_name | TEXT    |
-| state_id      | INTEGER |
-| cases         | INTEGER |
-| cured         | INTEGER |
-| active        | INTEGER |
-| deaths        | INTEGER |
+---
 
-You can use your previous code if required.
+## 🛠️ Tech Stack
 
-#### Sample Valid User Credentials
+| Technology | Purpose |
+|------------|-----------|
+| Node.js | JavaScript Runtime |
+| Express.js | Backend Framework |
+| SQLite | Database |
+| JWT | Authentication |
+| bcrypt | Password Hashing |
+| Nodemon | Development Server |
+
+---
+
+## 📂 Project Structure
 
 ```
+Covid-19-India-Portal/
+│
+├── app.js
+├── package.json
+├── covid19India.db
+├── package-lock.json
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/akulasandhya2614s-eng/Covid-19-India-Portal.git
+```
+
+### Navigate to the Project Folder
+
+```bash
+cd Covid-19-India-Portal
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start the Server
+
+```bash
+npm start
+```
+
+For development mode:
+
+```bash
+npm run dev
+```
+
+---
+
+## 🔐 Authentication
+
+This API uses JSON Web Tokens (JWT).
+
+### Login
+
+**Endpoint**
+
+```http
+POST /login/
+```
+
+**Request Body**
+
+```json
 {
-  "username": "christopher_phillips",
-  "password": "christy@123"
+  "username": "your_username",
+  "password": "your_password"
 }
 ```
 
-### API 1
+**Success Response**
 
-#### Path: `/login/`
-
-#### Method: `POST`
-
-**Request**
-
-```
+```json
 {
-  "username": "christopher_phillips",
-  "password": "christy@123"
+  "jwtToken": "your_generated_token"
 }
 ```
 
-- **Scenario 1**
+Include the token in subsequent requests:
 
-  - **Description**:
-
-    If an unregistered user tries to login
-
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Body**
-      ```
-      Invalid user
-      ```
-
-- **Scenario 2**
-
-  - **Description**:
-
-    If the user provides an incorrect password
-
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Body**
-      ```
-      Invalid password
-      ```
-
-- **Scenario 3**
-
-  - **Description**:
-
-    Successful login of the user
-
-  - **Response**
-
-    Return the JWT Token
-
-    ```
-    {
-      "jwtToken": "ak2284ns8Di32......"
-    }
-    ```
-
-### Authentication with Token
-
-- **Scenario 1**
-
-  - **Description**:
-
-    If the token is not provided by the user or an invalid token
-
-  - **Response**
-    - **Status code**
-      ```
-      401
-      ```
-    - **Body**
-      ```
-      Invalid JWT Token
-      ```
-
-- **Scenario 2**
-  After successful verification of token proceed to next middleware or handler
-
-### API 2
-
-#### Path: `/states/`
-
-#### Method: `GET`
-
-#### Description:
-
-Returns a list of all states in the state table
-
-#### Response
-
-```
-[
-  {
-    "stateId": 1,
-    "stateName": "Andaman and Nicobar Islands",
-    "population": 380581
-  },
-
-  ...
-]
+```http
+Authorization: Bearer <jwtToken>
 ```
 
-### API 3
+---
 
-#### Path: `/states/:stateId/`
+## 📌 API Endpoints
 
-#### Method: `GET`
+### 1. Login
 
-#### Description:
-
-Returns a state based on the state ID
-
-#### Response
-
+```http
+POST /login/
 ```
+
+Authenticate users and generate JWT tokens.
+
+---
+
+### 2. Get All States
+
+```http
+GET /states/
+```
+
+Returns the list of all states.
+
+---
+
+### 3. Get State by ID
+
+```http
+GET /states/:stateId/
+```
+
+Returns details of a specific state.
+
+---
+
+### 4. Add District
+
+```http
+POST /districts/
+```
+
+Creates a new district record.
+
+---
+
+### 5. Get District Details
+
+```http
+GET /districts/:districtId/
+```
+
+Returns district information.
+
+---
+
+### 6. Delete District
+
+```http
+DELETE /districts/:districtId/
+```
+
+Deletes a district.
+
+---
+
+### 7. Update District
+
+```http
+PUT /districts/:districtId/
+```
+
+Updates district details.
+
+---
+
+### 8. State Statistics
+
+```http
+GET /states/:stateId/stats/
+```
+
+Returns:
+
+- Total Cases
+- Total Cured
+- Total Active
+- Total Deaths
+
+---
+
+### 9. District State Name
+
+```http
+GET /districts/:districtId/details/
+```
+
+Returns the state name corresponding to a district.
+
+---
+
+## 📊 Sample State Statistics Response
+
+```json
 {
-  "stateId": 8,
-  "stateName": "Delhi",
-  "population": 16787941
+  "totalCases": 125000,
+  "totalCured": 118000,
+  "totalActive": 4500,
+  "totalDeaths": 2500
 }
 ```
 
-### API 4
+---
 
-#### Path: `/districts/`
+## 🔒 Security Features
 
-#### Method: `POST`
+- Passwords secured using bcrypt
+- JWT-based authentication
+- Protected routes
+- Token verification middleware
 
-#### Description:
+---
 
-Create a district in the district table, `district_id` is auto-incremented
+## 🎯 Learning Outcomes
 
-#### Request
+Through this project, I gained hands-on experience with:
 
-```
-{
-  "districtName": "Bagalkot",
-  "stateId": 3,
-  "cases": 2323,
-  "cured": 2000,
-  "active": 315,
-  "deaths": 8
-}
-```
+- Building REST APIs using Express.js
+- Implementing JWT Authentication
+- Using SQLite databases
+- Writing SQL queries
+- Handling CRUD operations
+- Securing backend applications
 
-#### Response
+---
 
-```
-District Successfully Added
-```
+## 🔮 Future Enhancements
 
-### API 5
+- Role-based access control
+- Environment variable support
+- API documentation using Swagger
+- Unit and integration testing
+- Docker containerization
+- Deployment on cloud platforms
 
-#### Path: `/districts/:districtId/`
+---
 
-#### Method: `GET`
+## 👩‍💻 Author
 
-#### Description:
+**Akula Sandhya**
 
-Returns a district based on the district ID
+GitHub: https://github.com/akulasandhya2614s-eng
 
-#### Response
+---
 
-```
-{
-  "districtId": 322,
-  "districtName": "Palakkad",
-  "stateId": 17,
-  "cases": 61558,
-  "cured": 59276,
-  "active": 2095,
-  "deaths": 177
-}
-```
+## ⭐ Support
 
-### API 6
-
-#### Path: `/districts/:districtId/`
-
-#### Method: `DELETE`
-
-#### Description:
-
-Deletes a district from the district table based on the district ID
-
-#### Response
-
-```
-District Removed
-
-```
-
-### API 7
-
-#### Path: `/districts/:districtId/`
-
-#### Method: `PUT`
-
-#### Description:
-
-Updates the details of a specific district based on the district ID
-
-#### Request
-
-```
-{
-  "districtName": "Nadia",
-  "stateId": 3,
-  "cases": 9628,
-  "cured": 6524,
-  "active": 3000,
-  "deaths": 104
-}
-```
-
-#### Response
-
-```
-
-District Details Updated
-
-```
-
-### API 8
-
-#### Path: `/states/:stateId/stats/`
-
-#### Method: `GET`
-
-#### Description:
-
-Returns the statistics of total cases, cured, active, deaths of a specific state based on state ID
-
-#### Response
-
-```
-{
-  "totalCases": 724355,
-  "totalCured": 615324,
-  "totalActive": 99254,
-  "totalDeaths": 9777
-}
-
-```
-
-<br/>
-
-Use `npm install` to install the packages.
-
-**Export the express instance using the default export syntax.**
-
-**Use Common JS module syntax.**
+If you found this project useful, consider giving it a ⭐ on GitHub.
